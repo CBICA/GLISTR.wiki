@@ -16,4 +16,4 @@ Instructions for use with Docker:
 5. Precede all file/directory arguments with ```/mount/``` except for ```--atlas_folder```
 6. For ```--atlas_folder``` flag, use argument ```/GLISTR-3.1.0/data/atlas_jakob_with_cere_type```
 
-To use with Singularity or to use on CUBIC Cluster, see [CUBIC usage] (https://github.com/CBICA/GLISTR/wiki/CUBIC-usage)
+To use with Singularity or to use on CUBIC Cluster, see [CUBIC usage](https://github.com/CBICA/GLISTR/wiki/CUBIC-usage)
