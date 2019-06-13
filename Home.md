@@ -26,6 +26,7 @@ For example: ```docker -v /home/user/glistr-files:/mount cbica/glistr:v3_1_0_fsl
 To use with Singularity or to use on CUBIC Cluster, see [CUBIC usage](https://github.com/CBICA/GLISTR/wiki/CUBIC-usage)
 
 Notes:
+* Docker images do not interact with files outside the container, which is why the ```-v``` flag exists. This flag binds a folder and all of its contents to the Docker container for the run. The path before the ":" points to the directory containing all input files and a sub-directory for output. The path following the ":" points to a directory created within the container such that the image can interact with.
 * Given the present fslinstaller.py from [FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/), 5.0.10 is the most compatible version of FSL available for installation for the GLISTR environment.
 * FSL version 4.1.5 exists as downloadable source code, but cannot be built/installed within the GLISTR container due to gcc requirement differences
 * FSL version 4.1.5 in the GLISTR image available on Docker Hub was copied from the UPenn CUBIC Cluster into the GLISTR container
