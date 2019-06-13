@@ -15,11 +15,13 @@ Other tag: latest
 
 Instructions for use with Docker:
 1. ```docker pull cbica/glistr:v3_1_0_fslv4_1_5```
-2. Create folder containing all input files and output folder
-3. ```docker -v /path/to/folder:/mount cbica/glistr:v3_1_0_fslv4_1_5 [FLAGS/OPTIONS for GLISTR]```
+2. Create a folder containing all input files and a sub-folder for output called "output". 
+3. Command: ```docker -v /path/to/folder:/mount cbica/glistr:v3_1_0_fslv4_1_5 [FLAGS/OPTIONS for GLISTR]```
 4. Use ```docker cbica/glistr:v3_1_0_fslv4_1_5 -h``` for list of flags and usage
 5. Precede all file/directory arguments with ```/mount/``` except for ```--atlas_folder```
 6. For ```--atlas_folder``` flag, use argument ```/GLISTR-3.1.0/data/atlas_jakob_with_cere_type```
+For example: ```docker -v /home/user/glistr-files:/mount cbica/glistr:v3_1_0_fslv4_1_5 --featureslist /mount/features.lst --seed_info /mount/init_seed_glistr.txt --point_info /mount/init_point_glistr_10a.txt --atlas_folder /GLISTR-3.1.0/data/atlas_jakob_with_cere_type --num_omp_threads 3 --num_itk_threads 3 --num_hop_threads 1 --outputdir /mount/output```
+7. Check the output files produced in the output sub-folder mentioned in Step 2
 
 To use with Singularity or to use on CUBIC Cluster, see [CUBIC usage](https://github.com/CBICA/GLISTR/wiki/CUBIC-usage)
 
