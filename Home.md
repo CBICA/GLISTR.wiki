@@ -6,7 +6,12 @@ Can be accessed through [Docker Hub](https://cloud.docker.com/u/cbica/repository
 
 GLISTR only exists as a Docker image, Docker or Singularity must be installed in order to run.
 
-Recommended tag to use: v3_1_0_fslv4_1_5
+Recommended tag: v3_1_0_fslv4_1_5
+* GLISTR version 3.1.0 with FSL version 4.1.5
+
+Other tag: latest
+* GLISTR version 3.1.0 with FSL version 5.0.10
+
 
 Instructions for use with Docker:
 1. ```docker pull cbica/glistr:v3_1_0_fslv4_1_5```
@@ -17,3 +22,11 @@ Instructions for use with Docker:
 6. For ```--atlas_folder``` flag, use argument ```/GLISTR-3.1.0/data/atlas_jakob_with_cere_type```
 
 To use with Singularity or to use on CUBIC Cluster, see [CUBIC usage](https://github.com/CBICA/GLISTR/wiki/CUBIC-usage)
+
+Notes:
+* Given the present fslinstaller.py from [FSL](https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/), 5.0.10 is the most compatible version of FSL available for installation for the GLISTR environment.
+* FSL version 4.1.5 exists as downloadable source code, but cannot be built/installed within the GLISTR container due to gcc requirement differences
+* FSL version 4.1.5 in the GLISTR image available on Docker Hub was copied from the UPenn CUBIC Cluster into the GLISTR container
+* Using Singularity to build an image from the GLISTR image with FSL version 4.1.5 will **NOT** work, as Singularity strips away any files copied into the GLISTR container (as opposed to being installed in the GLISTR container)
+* Singularity can run any image from Docker Hub. Singularity requires an internet connection to do so
+* Singularity can build any GLISTR images with FSL version 5.0.10, as this version of FSL was installed (not copied) on the GLISTR container
