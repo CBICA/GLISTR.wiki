@@ -12,7 +12,6 @@ Recommended tag: v3_1_0_fslv4_1_5
 Other tag: latest
 * GLISTR version 3.1.0 with FSL version 5.0.10
 
-
 Instructions for use with Docker:
 1. ```docker pull cbica/glistr:v3_1_0_fslv4_1_5```
 2. Create a folder containing all input files and a sub-folder for output called "output". 
@@ -31,6 +30,21 @@ Instructions for use with Docker:
 6. For ```--atlas_folder``` flag, use argument ```/GLISTR-3.1.0/data/atlas_jakob_with_cere_type```
   - For example: ```docker -v /home/user/glistr-files:/mount cbica/glistr:v3_1_0_fslv4_1_5 --featureslist /mount/features.lst --seed_info /mount/init_seed_glistr.txt --point_info /mount/init_point_glistr_10a.txt --atlas_folder /GLISTR-3.1.0/data/atlas_jakob_with_cere_type --num_omp_threads 3 --num_itk_threads 3 --num_hop_threads 1 --outputdir /mount/output```
 7. Check the output files produced in the output sub-folder mentioned in Step 2
+
+The GLISTR image is set to use the "GLISTR" executable of GLISTR-3.1.0
+
+Other executables include:
+ - ConcatenateFields
+ - EvaluateQ
+ - NormalizeImage
+ - ResampleDeformationField
+ - ResampleImage
+ - ReverseDerformationField
+ - WarpImage
+ - WarpImageNN
+
+To use another executable, override the command with the ```--entrypoint``` flag, here is the template for the command:
+```docker run -v /path/to/folder:/mount --entrypoint /GLISTR-3.1.0/bin/install/bin/[EXECUTABLE] cbica/glistr:v3_1_0_fslv4_1_5 [FLAGS/OPTIONS for executable]```
 
 To use with Singularity or to use on CUBIC Cluster, see [CUBIC usage](https://github.com/CBICA/GLISTR/wiki/CUBIC-usage)
 
