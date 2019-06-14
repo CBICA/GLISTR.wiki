@@ -11,11 +11,21 @@ Recommended tag to use: v3_1_0_fslv4_1_5
 
 Instructions for use with Singularity:
 1. Create a directory containing all input files and an output sub-directory
+    ```
+       [minockj@cubic-login3 glistr-files]$ pwd
+       /cbica/home/minockj/glistr-files/
+       [minockj@cubic-login3 glistr-files]$ ls
+       features.lst               output/
+       FLAIR.nii.gz*              T1.nii.gz*
+       init_point_glistr_10a.txt  T1CE.nii.gz*
+       init_seed_glistr.txt       T2.nii.gz*
+    ```
 2. Create an SGE script to run the job:
     - ```qsub-run -c singularity run -B /absolute/path/to/created/directory:/mount docker://cbica/glistr:v3_1_0_fslv4_1_5 [FLAGS/OPTIONS for GLISTR] > run_glistr.sge```
     - Use ```singularity run docker://cbica/glistr:v3_1_0_fslv4_1_5 -h``` for list of flags and usage
     - Precede all file/directory arguments with ```/mount/``` except for ```--atlas_folder```
     - For ```--atlas_folder``` flag, use argument ```/GLISTR-3.1.0/data/atlas_jakob_with_cere_type```
+    - For example: ```qsub-run -c singularity run -B /cbica/home/minockj/glistr-files:/mount docker://cbica/glistr:v3_1_0_fslv4_1_5 --featureslist /mount/features.lst --seed_info init_seed_glistr.txt --point_info init_point_glistr_10a.txt --atlas_folder /GLISTR-3.1.0/data/atlas_jakob_with_cere_type --num_omp_threads 3 --num_itk_threads 3 --num_hop_threads 1 --outputdir /mount/output > run_glistr.sge```
 3. Run SGE script
     - ```qsub run_glistr.sge```
     - look at ```sge_job_ouput``` for stdout and stderr logs
@@ -23,9 +33,9 @@ Instructions for use with Singularity:
 
 Notes:
 
-* Similar to the ```-v``` flag of Docker, ```-B``` of Singularity binds a directory to the container being ran.
+* Similar to the ```-v``` flag of Docker, ```-B``` of Singularity binds a directory to the container being ran. The path before the colon should point to the directory containing input files and an output sub-directory. The path after the colon creates a directory with all input files and sub-directories included within the Docker container for the run
 * FSL version 4.1.5 exists as downloadable source code, but cannot be built/installed within the GLISTR container due to gcc requirement differences
 * FSL version 4.1.5 in the GLISTR image available on Docker Hub was copied from the UPenn CUBIC Cluster into the GLISTR container
 * Using Singularity to build an image from the GLISTR image with FSL version 4.1.5 will **NOT** work, as Singularity strips away any files copied into the GLISTR container (as opposed to being installed in the GLISTR container)
 * Singularity can run any image from Docker Hub. Singularity requires an internet connection to do so
-* Singularity can build any GLISTR images with FSL version 5.0.10, as this version of FSL was installed (not copied) on the GLISTR container
+* Singularity can build any GLISTR image with FSL version 5.0.10, as this version of FSL was installed (not copied) on the GLISTR container
