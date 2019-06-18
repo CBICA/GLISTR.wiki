@@ -39,12 +39,12 @@ Other executables include:
  - NormalizeImage
  - ResampleDeformationField
  - ResampleImage
- - ReverseDerformationField
+ - ReverseDeformationField
  - WarpImage
  - WarpImageNN
 
 To use a different executable, the command must be changed to ```exec```, here is the template for the command:
-```singularity exec -B /path/to/folder:/mount docker://cbica/glistr:v3_1_0_fslv4_1_5 /GLISTR-3.1.0/bin/install/bin/[EXECUTABLE] cbica/glistr:v3_1_0_fslv4_1_5 [FLAGS/OPTIONS for executable]```
+```singularity exec -B /path/to/folder:/mount docker://cbica/glistr:v3_1_0_fslv4_1_5 /GLISTR-3.1.0/bin/install/bin/[EXECUTABLE] [FLAGS/OPTIONS for executable]```
 
 This command can be included into an sge script
 
