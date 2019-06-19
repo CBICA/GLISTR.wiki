@@ -4,9 +4,6 @@ Cluster uses Singularity, not Docker
 
 Image of GLISTR 3.1.0 with FSL 4.1.5 dependency currently exists at: ```/cbica/home/minockj/glistr-3.1.0-fslv415.simg```
 
-Recommended tag to use: v3_1_0_fslv4_1_5
-* GLISTR version 3.1.0 with FSL version 4.1.5
-
 Instructions for use with Singularity:
 1. Create an SGE script to run the job:
     - ```qsub-run -c /path/to/image/glistr-3.1.0-fslv415.simg [FLAGS/OPTIONS for GLISTR] > run_glistr.sge```
