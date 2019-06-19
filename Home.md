@@ -44,7 +44,7 @@ Other executables include:
  - WarpImageNN
 
 To use another executable, override the command with the ```--entrypoint``` flag, here is the template for the command:
-```docker run -v /path/to/folder:/mount --entrypoint /GLISTR-3.1.0/bin/install/bin/[EXECUTABLE] [FLAGS/OPTIONS for executable]```
+```docker run -v /path/to/folder:/mount --entrypoint /GLISTR-3.1.0/bin/install/bin/[EXECUTABLE] cbica/glistr:v3_1_0_fslv4_1_5 [FLAGS/OPTIONS for executable]```
 
 To use with Singularity or to use on CUBIC Cluster, see [CUBIC usage](https://github.com/CBICA/GLISTR/wiki/CUBIC-usage)
 
