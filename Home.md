@@ -24,11 +24,11 @@ Instructions for use with Docker:
        init_point_glistr_10a.txt  T1CE.nii.gz*
        init_seed_glistr.txt       T2.nii.gz*
     ```
-3. Command: ```docker -v /path/to/folder:/mount cbica/glistr:v3_1_0_fslv4_1_5 [FLAGS/OPTIONS for GLISTR]```
-4. Use ```docker cbica/glistr:v3_1_0_fslv4_1_5 -h``` for list of flags and usage
+3. Command: ```docker run -v /path/to/folder:/mount cbica/glistr:v3_1_0_fslv4_1_5 [FLAGS/OPTIONS for GLISTR]```
+4. Use ```docker run cbica/glistr:v3_1_0_fslv4_1_5 -h``` for list of flags and usage
 5. Precede all file/directory arguments with ```/mount/``` except for ```--atlas_folder```
 6. For ```--atlas_folder``` flag, use argument ```/GLISTR-3.1.0/data/atlas_jakob_with_cere_type```
-  - For example: ```docker -v /home/user/glistr-files:/mount cbica/glistr:v3_1_0_fslv4_1_5 --featureslist /mount/features.lst --seed_info /mount/init_seed_glistr.txt --point_info /mount/init_point_glistr_10a.txt --atlas_folder /GLISTR-3.1.0/data/atlas_jakob_with_cere_type --num_omp_threads 3 --num_itk_threads 3 --num_hop_threads 1 --outputdir /mount/output```
+  - For example: ```docker run -v /home/user/glistr-files:/mount cbica/glistr:v3_1_0_fslv4_1_5 --featureslist /mount/features.lst --seed_info /mount/init_seed_glistr.txt --point_info /mount/init_point_glistr_10a.txt --atlas_folder /GLISTR-3.1.0/data/atlas_jakob_with_cere_type --num_omp_threads 3 --num_itk_threads 3 --num_hop_threads 1 --outputdir /mount/output```
 7. Check the output files produced in the output sub-folder mentioned in Step 2
 
 The GLISTR image is set to use the "GLISTR" executable of GLISTR-3.1.0
