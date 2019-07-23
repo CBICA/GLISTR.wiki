@@ -12,7 +12,7 @@ As input, GLISTR accepts 4 NIfTi images that are MR modalities:
 * **T1CE image** - describes the subject's post-contrast (contrast-enhanced) T1-weighted MRI volume
 * **FLAIR image** - describes the subject's T2 Fluid-attenuated inversion recovery (FLAIR) MRI volume
 
-These images should have their names listed in a file called: features.lst
+These images should have their names listed in a file called: **features.lst**
 
 In addition, GLISTR requires a tumor seedpoint file for argument -si|--seed_info and a tissue seedpoint file for argument -pi|--point_info
 * **Tumor seedpoint file** - This is a .txt file that specifies tumor location and radius to roughly approximate its volume. We have developed 'BrainTumorViewer' (https://www.cbica.upenn.edu/sbia/software/braintumorviewer/) specifically for creating this file. However, you can use any software you want in order to create it as long as it is saved in the very same structure. More information on the exact structure of the file can be found in the pages of GLISTR (https://www.cbica.upenn.edu/sbia/software/glistr/manual.html)
