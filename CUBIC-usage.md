@@ -5,7 +5,7 @@ AND a wrapper exists which facilitates use
 
 GLISTR also exists as a module on the cluster
 
-Wrapper of GLISTR 3.1.0 currently exists in: ```/cbica/software/lab/glistr/3.1.0/bin/```
+To find wrapper of GLISTR 3.1.0, load module and ```cd $GLISTR_DIR```
 
 All executables include:
  - ConcatenateFields
@@ -24,7 +24,7 @@ Using ```cd $GLISTR_DIR``` brings the user to directory of loaded glistr module 
 
 Instructions for use with wrapper:
 Execute command with all arguments: ```/path/to/wrapper/[EXECUTABLE] [FLAGS/ARGUMENTS needed by executable]```
-  - For example: ```/cbica/software/lab/glistr/3.1.0/bin/GLISTR -h```
+  - For example: ```$GLISTR_DIR/bin/GLISTR -h```
 
 This command can be included into an sge script
   - ```qsub-run -c [COMMAND] > run_exec.sge```
