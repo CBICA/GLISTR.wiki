@@ -13,9 +13,9 @@ Instructions for use with Docker:
 1. ```docker pull cbica/glistr:latest```
 2. Create a folder containing all input files and a sub-folder for output called "output". 
     ```
-       [minockj@cubic-login3 glistr-files]$ pwd
-       /cbica/home/minockj/glistr-files/
-       [minockj@cubic-login3 glistr-files]$ ls
+       $ pwd
+       /path/to/folder/glistr-files/
+       $ ls
        features.lst               output/
        FLAIR.nii.gz*              T1.nii.gz*
        init_point_glistr_10a.txt  T1CE.nii.gz*
