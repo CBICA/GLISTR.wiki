@@ -6,6 +6,14 @@ Can be accessed through [Docker Hub](https://cloud.docker.com/u/cbica/repository
 
 GLISTR only exists as a Docker image, Docker or Singularity must be installed in order to run.
 
+As input, GLISTR accepts 4 NIfTi images that are MR modalities:
+* T1 image - describes the subject's native T1-weighted MRI volume
+* T2 image - describes the subject's native T2-weighted MRI volume
+* T1CE image - describes the subject's post-contrast (contrast-enhanced) T1-weighted MRI volume
+* FLAIR image - describes the subject's T2 Fluid-attenuated inversion recovery (FLAIR) MRI volume
+
+We do not have sample data to provide, users are expected to provide their own.
+
 Recommended tag: latest
 * GLISTR version 3.1.0 with FSL version 4.1.5
 
