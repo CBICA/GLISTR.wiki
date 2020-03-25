@@ -6,7 +6,7 @@ Can be accessed through [Docker Hub](https://cloud.docker.com/u/cbica/repository
 
 GLISTR only exists as a Docker image, Docker or Singularity must be installed in order to run.
 
-As input, GLISTR accepts 4 NIfTi images that are MR modalities:
+As input, GLISTR accepts 4 NIfTI images that are MR modalities:
 * **T1 image** - describes the subject's native T1-weighted MRI volume
 * **T2 image** - describes the subject's native T2-weighted MRI volume
 * **T1CE image** - describes the subject's post-contrast (contrast-enhanced) T1-weighted MRI volume
